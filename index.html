@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFlow Uni - 大學生專屬的歐趴救星</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+    <style>
+        body { 
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: #FEFCE8; /* 溫暖多巴胺黃 */
+        }
+        .uni-card {
+            border: 4px solid #000000;
+            box-shadow: 6px 6px 0px #000000;
+            transition: all 0.15s ease;
+        }
+        .uni-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #000000;
+        }
+        .uni-btn {
+            border: 3px solid #000000;
+            box-shadow: 3px 3px 0px #000000;
+        }
+        .uni-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000000;
+        }
+    </style>
+</head>
+<body class="text-black antialiased min-h-screen flex flex-col pb-12">
+
+    <nav class="bg-indigo-500 border-b-4 border-black sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="font-black text-2xl text-white tracking-wider" style="font-family: 'Bungee', sans-serif;">🔥 SmartFlow.Uni</span>
+                <span class="text-xs bg-yellow-300 text-black font-black px-2 py-1 border-2 border-black rounded-sm transform -rotate-2">
+                    期末不降級
+                </span>
+            </div>
+            <span class="text-xs text-white font-bold hidden sm:inline"><i class="ri-wifi-off-line mr-1"></i>免登入！資工系學長保證資料不外流</span>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+        
+        <div class="bg-orange-400 uni-card rounded-2xl p-6 mb-8 text-white relative overflow-hidden">
+            <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl font-black transform rotate-12"><i class="ri-graduation-cap-fill"></i></div>
+            <h2 class="text-2xl font-black mb-1">📢 大學生自救工作台</h2>
+            <p class="text-sm font-medium text-orange-50">拒絕延畢！專治報告趕不完、月底吃土、以及午餐吃什麼的世紀難題。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="bg-white p-6 rounded-2xl uni-card flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4 border-b-2 border-slate-100 pb-2">
+                        <h3 class="font-black text-lg flex items-center text-indigo-600"><i class="ri-fire-line mr-2"></i>學分保衛戰 (待辦)</h3>
+                        <span class="text-xs bg-slate-100 px-2 py-1 font-bold rounded" id="todo-count">剩餘 2 個危機</span>
+                    </div>
+                    <div id="todo-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        <div class="flex items-center justify-between p-2.5 bg-slate-50 border-2 border-black rounded-xl">
+                            <label class="flex items-center space-x-3 cursor-pointer flex-grow">
+                                <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 text-indigo-600 border-2 border-black rounded focus:ring-0">
+                                <span class="text-sm font-bold text-slate-700">把通識課那份根本沒人寫的報告生出來</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 bg-slate-50 border-2 border-black rounded-xl">
+                            <label class="flex items-center space-x-3 cursor-pointer flex-grow">
+                                <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 text-indigo-600 border-2 border-black rounded focus:ring-0">
+                                <span class="text-sm font-bold text-slate-700">去數位學院看一下有沒有漏掉的點名</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex gap-2">
+                    <input type="text" id="todo-input" placeholder="新增下一個要消滅的危機..." class="flex-grow bg-slate-50 border-2 border-black rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:bg-yellow-50">
+                    <button onclick="addTodo()" class="bg-indigo-500 text-white text-sm px-4 py-2 rounded-xl uni-btn font-black cursor-pointer">拆彈</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl uni-card flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4 border-b-2 border-slate-100 pb-2">
+                        <h3 class="font-black text-lg flex items-center text-emerald-600"><i class="ri-coins-line mr-2"></i>月底吃土追蹤器</h3>
+                        <span class="text-sm font-black text-red-500 bg-red-50 px-2 py-0.5 rounded border border-red-200" id="total-expense">錢包失血: $0</span>
+                    </div>
+                    <div id="expense-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        <p class="text-xs font-bold text-slate-400 text-center py-4">今天還沒花錢？太自律了吧！</p>
+                    </div>
+                </div>
+                <div class="mt-6 grid grid-cols-3 gap-2">
+                    <input type="text" id="expense-title" placeholder="買啥（例:大冰奶）" class="col-span-1 bg-slate-50 border-2 border-black rounded-xl px-2 py-2 text-xs font-bold focus:outline-none">
+                    <input type="number" id="expense-amount" placeholder="多少錢" class="col-span-1 bg-slate-50 border-2 border-black rounded-xl px-2 py-2 text-xs font-bold focus:outline-none">
+                    <button onclick="addExpense()" class="col-span-1 bg-emerald-400 text-black text-xs rounded-xl uni-btn font-black cursor-pointer">剁手記帳</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl uni-card flex flex-col justify-between items-center text-center">
+                <div class="w-full flex justify-between items-center border-b-2 border-slate-100 pb-2">
+                    <h3 class="font-black text-lg flex items-center text-orange-500"><i class="ri-time-flash-line mr-2"></i>讀書爆發計時器</h3>
+                    <span class="text-xs bg-orange-50 px-2 py-1 font-bold text-orange-700 rounded">倒數完就去打傳說</span>
+                </div>
+                
+                <div class="py-4 w-full">
+                    <div id="timer-display" class="text-6xl font-black text-slate-800 tracking-wider mb-3" style="font-family: 'Bungee', sans-serif;">25:00</div>
+                    
+                    <div class="flex items-center justify-center space-x-2" id="timer-setting-box">
+                        <span class="text-xs font-bold text-slate-500">自訂時間:</span>
+                        <input type="number" id="custom-minutes" value="25" min="1" max="180" class="w-16 bg-slate-50 border-2 border-black rounded-lg px-2 py-1 text-center text-xs font-bold focus:outline-none">
+                        <span class="text-xs font-bold text-slate-500">分鐘</span>
+                        <button onclick="applyCustomTime()" class="bg-slate-200 text-black text-xs font-bold px-2 py-1 border-2 border-black rounded-lg hover:bg-slate-300 transition cursor-pointer">設定</button>
+                    </div>
+                </div>
+
+                <div class="w-full pt-3 border-t-2 border-slate-100 flex justify-center space-x-3">
+                    <button id="timer-btn" onclick="toggleTimer()" class="bg-orange-400 text-black text-sm font-black px-6 py-2 rounded-xl uni-btn flex items-center cursor-pointer"><i class="ri-play-fill mr-1"></i>開始爆發</button>
+                    <button onclick="resetTimer()" class="bg-white text-slate-500 text-sm font-bold px-4 py-2 rounded-xl border-2 border-slate-200 hover:bg-slate-50 transition cursor-pointer">重置</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl uni-card flex flex-col justify-between items-center text-center">
+                <div class="w-full flex justify-between items-center border-b-2 border-slate-100 pb-2">
+                    <h3 class="font-black text-lg flex items-center text-yellow-600"><i class="ri-restaurant-line mr-2"></i>盲盒消夜決定器</h3>
+                    <span class="text-xs bg-yellow-50 px-2 py-1 font-bold text-yellow-700 rounded">選擇障礙末期患者專用</span>
+                </div>
+                <div class="py-6">
+                    <div id="food-result" class="text-lg font-black text-slate-700 bg-yellow-100 border-2 border-black rounded-xl px-6 py-3 min-w-[220px] transform rotate-1">
+                        🍕 餓了就點下方按鈕
+                    </div>
+                </div>
+                <div class="w-full pt-3 border-t-2 border-slate-100">
+                    <button onclick="spinFood()" class="w-full bg-yellow-400 text-black text-sm font-black py-2.5 rounded-xl uni-btn cursor-pointer"><i class="ri-shuffle-line mr-1"></i>聽天由命 隨機選</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center text-xs font-bold text-slate-500 mt-auto">
+        <div>💡 提示：本工具網頁關閉後資料就會重置，適合快速作戰。祝你本學期 GPA 4.3 歐趴！</div>
+    </footer>
+
+    <script>
+        // --- 1. 待辦事項邏輯 ---
+        function updateTodoCount() {
+            const unchecked = document.querySelectorAll('#todo-list input[type="checkbox"]:not(:checked)').length;
+            document.getElementById('todo-count').innerText = `剩餘 ${unchecked} 個危機`;
+        }
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            if (!input.value.trim()) return;
+            const list = document.getElementById('todo-list');
+            const newTodo = document.createElement('div');
+            newTodo.className = "flex items-center justify-between p-2.5 bg-slate-50 border-2 border-black rounded-xl animate-bounce-short";
+            newTodo.innerHTML = `
+                <label class="flex items-center space-x-3 cursor-pointer flex-grow">
+                    <input type="checkbox" onchange="toggleTodo(this)" class="w-4 h-4 text-indigo-600 border-2 border-black rounded focus:ring-0">
+                    <span class="text-sm font-bold text-slate-700">${input.value}</span>
+                </label>
+            `;
+            list.appendChild(newTodo);
+            input.value = '';
+            updateTodoCount();
+        }
+        function toggleTodo(checkbox) {
+            const span = checkbox.nextElementSibling;
+            if (checkbox.checked) {
+                span.className = "text-sm font-bold text-slate-400 line-through opacity-50";
+            } else {
+                span.className = "text-sm font-bold text-slate-700";
+            }
+            updateTodoCount();
+        }
+
+        // --- 2. 記帳邏輯 ---
+        let totalExpense = 0;
+        function addExpense() {
+            const titleInput = document.getElementById('expense-title');
+            const amountInput = document.getElementById('expense-amount');
+            const title = titleInput.value.trim();
+            const amount = parseInt(amountInput.value);
+            
+            if (!title || isNaN(amount) || amount <= 0) return;
+            
+            const list = document.getElementById('expense-list');
+            if (totalExpense === 0) list.innerHTML = '';
+            
+            const item = document.createElement('div');
+            item.className = "flex justify-between items-center text-xs p-2.5 bg-slate-50 border-2 border-black rounded-xl";
+            item.innerHTML = `<span class="font-bold text-slate-700">💸 ${title}</span><span class="font-black text-red-500">-$${amount}</span>`;
+            list.appendChild(item);
+            
+            totalExpense += amount;
+            document.getElementById('total-expense').innerText = `錢包失血: $${totalExpense}`;
+            
+            titleInput.value = '';
+            amountInput.value = '';
+        }
+
+        // --- 3. 自訂時間計時器邏輯 ---
+        let timer = null;
+        let currentMinutes = 25; // 預設 25 分鐘
+        let timeLeft = currentMinutes * 60;
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${mins}:${secs}`;
+        }
+
+        // 點擊「設定」按鈕套用新時間
+        function applyCustomTime() {
+            if (timer) return; // 正在計時中不能修改
+            const customMins = parseInt(document.getElementById('custom-minutes').value);
+            if (isNaN(customMins) || customMins < 1) return;
+            
+            currentMinutes = customMins;
+            timeLeft = currentMinutes * 60;
+            updateTimerDisplay();
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-btn');
+            const settingBox = document.getElementById('timer-setting-box');
+            
+            if (timer) {
+                // 暫停計時
+                clearInterval(timer);
+                timer = null;
+                btn.innerHTML = `<i class="ri-play-fill mr-1"></i>繼續爆發`;
+                btn.className = "bg-orange-400 text-black text-sm font-black px-6 py-2 rounded-xl uni-btn flex items-center cursor-pointer";
+                settingBox.classList.remove('opacity-30', 'pointer-events-none'); // 解鎖輸入
+            } else {
+                // 開始計時
+                btn.innerHTML = `<i class="ri-pause-fill mr-1"></i>暫停一會`;
+                btn.className = "bg-slate-800 text-white text-sm font-black px-6 py-2 rounded-xl uni-btn flex items-center cursor-pointer";
+                settingBox.classList.add('opacity-30', 'pointer-events-none'); // 計時中鎖定輸入
+                
+                timer = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timer);
+                        timer = null;
+                        alert('🎉 恭喜撐過去了！趕快獎勵自己打一把遊戲或吃消夜！');
+                        resetTimer();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = null;
+            timeLeft = currentMinutes * 60; // 回歸當前設定的時間
+            updateTimerDisplay();
+            const btn = document.getElementById('timer-btn');
+            btn.innerHTML = `<i class="ri-play-fill mr-1"></i>開始爆發`;
+            btn.className = "bg-orange-400 text-black text-sm font-black px-6 py-2 rounded-xl uni-btn flex items-center cursor-pointer";
+            document.getElementById('timer-setting-box').classList.remove('opacity-30', 'pointer-events-none');
+        }
+
+        // --- 4. 盲盒消夜決策邏輯 ---
+        const foods = ['巷口滷味大包', '雙層牛肉起司堡', '大杯珍奶+鹽酥雞', '連鎖便利店泡麵', '熱騰騰麻辣燙', '永和豆漿大王', '炭烤雞排', '健康水煮餐（想開點吧）', '直接睡覺省一餐'];
+        function spinFood() {
+            const resultDiv = document.getElementById('food-result');
+            let count = 0;
+            const interval = setInterval(() => {
+                const randomFood = foods[Math.floor(Math.random() * foods.length)];
+                resultDiv.innerText = `🎲 👀 正在靈魂抉擇：${randomFood}`;
+                count++;
+                if (count > 12) {
+                    clearInterval(interval);
+                    const finalFood = foods[Math.floor(Math.random() * foods.length)];
+                    resultDiv.innerText = `🎉 天意指引：${finalFood}！`;
+                }
+            }, 60);
+        }
+    </script>
+</body>
+</html>
